@@ -433,7 +433,6 @@ import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import {
   ClipboardList,
-  Github,
   Headphones,
   Languages,
   LogOut,
