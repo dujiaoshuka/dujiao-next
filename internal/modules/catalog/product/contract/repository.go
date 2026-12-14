@@ -24,6 +24,8 @@ type ListFilter struct {
 	OnlyActive         bool
 	IsActive           *bool
 	WithCategory       bool
+	// AdminSortByID 使用后台商品列表的 ID 升序作为同权重排序规则。
+	AdminSortByID      bool
 	UpdatedAfter       *time.Time
 }
 
