@@ -124,7 +124,7 @@ func (r *ProductStore) List(filter productcontract.ListFilter) ([]productdomain.
 	query = gormutil.ApplyPagination(query, filter.Page, filter.PageSize)
 
 	order := "sort_order DESC, created_at DESC"
-	if filter.AdminSortByID {
+	if filter.AdminSortByID || filter.PublicSortByID {
 		order = "sort_order DESC, id ASC"
 	}
 	if err := query.Order(order).Find(&products).Error; err != nil {
