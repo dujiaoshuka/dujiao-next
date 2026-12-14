@@ -68,13 +68,14 @@ func (s *Service) ListPublic(categoryID, search string, page, pageSize int) ([]p
 	}
 
 	filter := productcontract.ListFilter{
-		Page:         page,
-		PageSize:     pageSize,
-		CategoryID:   categoryID,
-		CategoryIDs:  categoryIDs,
-		Search:       search,
-		OnlyActive:   true,
-		WithCategory: true,
+		Page:           page,
+		PageSize:       pageSize,
+		CategoryID:     categoryID,
+		CategoryIDs:    categoryIDs,
+		Search:         search,
+		OnlyActive:     true,
+		WithCategory:   true,
+		PublicSortByID: true,
 	}
 	return s.products.List(filter)
 }
@@ -103,6 +104,7 @@ func (s *Service) ListPublicForTenant(tenant reseller.TenantContext, resellerRep
 		Search:            search,
 		OnlyActive:        true,
 		WithCategory:      true,
+		PublicSortByID:    true,
 		ExcludeProductIDs: hiddenIDs,
 	}
 	return s.products.List(filter)
@@ -127,11 +129,12 @@ func (s *Service) ListForUpstreamSync(updatedAfter *time.Time, includeInactive b
 // ListPublicExact 获取公开商品列表（精确匹配分类，不展开父分类）
 func (s *Service) ListPublicExact(categoryID string, page, pageSize int) ([]productdomain.Product, int64, error) {
 	filter := productcontract.ListFilter{
-		Page:         page,
-		PageSize:     pageSize,
-		CategoryID:   categoryID,
-		OnlyActive:   true,
-		WithCategory: true,
+		Page:           page,
+		PageSize:       pageSize,
+		CategoryID:     categoryID,
+		OnlyActive:     true,
+		WithCategory:   true,
+		PublicSortByID: true,
 	}
 	return s.products.List(filter)
 }
@@ -187,6 +190,7 @@ func (s *Service) ListAdmin(categoryID, search, fulfillmentType, stockStatus str
 		LowStockThreshold:  lowStockThreshold,
 		OnlyActive:         false,
 		WithCategory:       true,
+		AdminSortByID:      true,
 	}
 	return s.products.List(filter)
 }

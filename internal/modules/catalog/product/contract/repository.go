@@ -24,6 +24,8 @@ type ListFilter struct {
 	OnlyActive         bool
 	IsActive           *bool
 	WithCategory       bool
+	AdminSortByID      bool
+	PublicSortByID     bool
 	UpdatedAfter       *time.Time
 }
 
