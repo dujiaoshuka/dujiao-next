@@ -73,8 +73,9 @@ func (s *Service) ListPublic(categoryID, search string, page, pageSize int) ([]p
 		CategoryID:   categoryID,
 		CategoryIDs:  categoryIDs,
 		Search:       search,
-		OnlyActive:   true,
-		WithCategory: true,
+		OnlyActive:      true,
+		WithCategory:    true,
+		PublicSortByID:  true,
 	}
 	return s.products.List(filter)
 }
@@ -103,6 +104,7 @@ func (s *Service) ListPublicForTenant(tenant reseller.TenantContext, resellerRep
 		Search:            search,
 		OnlyActive:        true,
 		WithCategory:      true,
+		PublicSortByID:    true,
 		ExcludeProductIDs: hiddenIDs,
 	}
 	return s.products.List(filter)
@@ -130,8 +132,9 @@ func (s *Service) ListPublicExact(categoryID string, page, pageSize int) ([]prod
 		Page:         page,
 		PageSize:     pageSize,
 		CategoryID:   categoryID,
-		OnlyActive:   true,
-		WithCategory: true,
+		OnlyActive:     true,
+		WithCategory:   true,
+		PublicSortByID: true,
 	}
 	return s.products.List(filter)
 }
