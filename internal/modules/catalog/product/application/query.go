@@ -187,6 +187,7 @@ func (s *Service) ListAdmin(categoryID, search, fulfillmentType, stockStatus str
 		LowStockThreshold:  lowStockThreshold,
 		OnlyActive:         false,
 		WithCategory:       true,
+		AdminSortByID:      true,
 	}
 	return s.products.List(filter)
 }
