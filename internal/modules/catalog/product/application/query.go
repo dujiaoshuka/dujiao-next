@@ -68,14 +68,14 @@ func (s *Service) ListPublic(categoryID, search string, page, pageSize int) ([]p
 	}
 
 	filter := productcontract.ListFilter{
-		Page:         page,
-		PageSize:     pageSize,
-		CategoryID:   categoryID,
-		CategoryIDs:  categoryIDs,
-		Search:       search,
-		OnlyActive:      true,
-		WithCategory:    true,
-		PublicSortByID:  true,
+		Page:           page,
+		PageSize:       pageSize,
+		CategoryID:     categoryID,
+		CategoryIDs:    categoryIDs,
+		Search:         search,
+		OnlyActive:     true,
+		WithCategory:   true,
+		PublicSortByID: true,
 	}
 	return s.products.List(filter)
 }
@@ -129,9 +129,9 @@ func (s *Service) ListForUpstreamSync(updatedAfter *time.Time, includeInactive b
 // ListPublicExact 获取公开商品列表（精确匹配分类，不展开父分类）
 func (s *Service) ListPublicExact(categoryID string, page, pageSize int) ([]productdomain.Product, int64, error) {
 	filter := productcontract.ListFilter{
-		Page:         page,
-		PageSize:     pageSize,
-		CategoryID:   categoryID,
+		Page:           page,
+		PageSize:       pageSize,
+		CategoryID:     categoryID,
 		OnlyActive:     true,
 		WithCategory:   true,
 		PublicSortByID: true,
